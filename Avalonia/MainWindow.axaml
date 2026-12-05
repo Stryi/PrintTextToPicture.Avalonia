@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PrintTextToPicture.AvaloniaApp.MainWindow"
+        Title="Beschriftung in die Bilder integrieren"
+        Width="1071" Height="700" MinWidth="700" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+  <ScrollViewer>
+    <StackPanel Margin="28" Spacing="18">
+      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+        <StackPanel Grid.Row="0" Grid.Column="0" Spacing="7">
+          <TextBlock Text="Quell-Verzeichnis mit den ORIGINAL Bildern:" FontSize="16" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBox x:Name="SourceDirectory" Watermark="Quellordner" TextChanged="SettingsChanged" />
+            <Button Grid.Column="1" Content="Durchsuchen…" Click="BrowseSource_Click" />
+          </Grid>
+        </StackPanel>
+        <Button x:Name="StartButton" Grid.Column="1" Grid.RowSpan="2" Content="Starten" FontSize="17"
+                Padding="24,12" Margin="18,0,0,0" VerticalAlignment="Center" Click="Start_Click" />
+        <StackPanel Grid.Row="1" Grid.Column="0" Spacing="7" Margin="0,16,0,0">
+          <TextBlock Text="Ziel-Verzeichnis, wo die Bilder verarbeitet und kopiert werden sollen:" FontSize="16" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBox x:Name="DestinationDirectory" Watermark="Zielordner" TextChanged="SettingsChanged" />
+            <Button Grid.Column="1" Content="Durchsuchen…" Click="BrowseDestination_Click" />
+          </Grid>
+          <CheckBox x:Name="OverwriteCheck" Content="Überschreibe Dateien im Ziel-Verzeichnis" IsChecked="True" Checked="SettingsChanged" Unchecked="SettingsChanged" />
+        </StackPanel>
+      </Grid>
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="18" MinHeight="300">
+        <Border BorderBrush="#C8CDD2" BorderThickness="1" CornerRadius="8" Padding="14">
+          <StackPanel Spacing="12">
+            <TextBlock Text="Bilder verkleinern" FontSize="16" FontWeight="SemiBold" />
+            <CheckBox x:Name="CompressCheck" Content="Bilder komprimieren" IsChecked="True" Checked="OptionsChanged" Unchecked="OptionsChanged" />
+            <StackPanel Spacing="8">
+              <TextBlock Text="Maximale Bildgröße (B × H)" VerticalAlignment="Center" />
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <NumericUpDown x:Name="WidthValue" Width="140" Minimum="1" Maximum="100000" Value="1920" ValueChanged="SettingsChanged" />
+                <NumericUpDown x:Name="HeightValue" Width="140" Minimum="1" Maximum="100000" Value="1080" ValueChanged="SettingsChanged" />
+              </StackPanel>
+            </StackPanel>
+            <Border Background="#F1F3F5" CornerRadius="6" Padding="8" Height="185">
+              <Image Source="avares://PrintTextToPicture.AvaloniaApp/Assets/compress.jpg" Stretch="Uniform" />
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" BorderBrush="#C8CDD2" BorderThickness="1" CornerRadius="8" Padding="14">
+          <StackPanel Spacing="12">
+            <TextBlock Text="Bilder beschriften" FontSize="16" FontWeight="SemiBold" />
+            <CheckBox x:Name="AddTextCheck" Content="Text hinzufügen" IsChecked="True" Checked="OptionsChanged" Unchecked="OptionsChanged" />
+            <Border Background="#F1F3F5" CornerRadius="6" Padding="8" Height="185">
+              <Image Source="avares://PrintTextToPicture.AvaloniaApp/Assets/text.jpg" Stretch="Uniform" />
+            </Border>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Left">
+        <TextBlock Text="Bildqualität in % beim Komprimieren oder Text hinzufügen" VerticalAlignment="Center" />
+        <NumericUpDown x:Name="QualityValue" Width="140" Minimum="1" Maximum="100" Value="75" ValueChanged="SettingsChanged" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

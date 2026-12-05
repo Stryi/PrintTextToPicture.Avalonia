@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PrintTextToPicture.AvaloniaApp.ProgressWindow"
+        Title="Kopierfortschritt" Width="760" Height="190" MinWidth="580" MinHeight="170"
+        CanResize="True" WindowStartupLocation="CenterOwner">
+  <Grid Margin="16" RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,Auto" RowSpacing="12" ColumnSpacing="14">
+    <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="8">
+      <TextBlock x:Name="PathsText" FontFamily="monospace" TextWrapping="Wrap" />
+    </Border>
+    <Button x:Name="AbortButton" Grid.Column="1" Content="Abbruch" Padding="20,8" Click="Abort_Click" />
+    <TextBlock x:Name="ProgressText" Grid.Row="1" Grid.ColumnSpan="2" Text="Bereit" FontFamily="monospace"
+               VerticalAlignment="Center" TextWrapping="Wrap" />
+    <ProgressBar x:Name="ProgressBar" Grid.Row="2" Grid.Column="0" Minimum="0" Maximum="100" Value="0" Height="20" />
+    <TextBlock x:Name="CountText" Grid.Row="2" Grid.Column="1" Text="0 von 0" VerticalAlignment="Center" />
+  </Grid>
+</Window>
